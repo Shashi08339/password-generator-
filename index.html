@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Protest+Guerrilla&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #4c84ff, #1cb5e0);
+    color: #333;
+}
+
+.container {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    width: 350px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #333;
+    font-family: "Protest Guerrilla", serif 
+    
+}
+
+h2{
+    font-weight: 200;
+    font-style:oblique;
+    font-optical-sizing: auto;
+}
+
+input[type="number"], input[type="text"], button {
+    margin: 10px 0;
+    padding: 10px 15px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    width: 100%;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+input[type="text"] {
+    background-color: #f9f9f9;
+}
+
+input[type="number"]:focus, button:focus, input[type="text"]:focus {
+    border-color: #4c84ff;
+    outline: none;
+}
+
+button {
+    background-color: #4c84ff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border: none;
+}
+
+button:hover {
+    background-color: #1cb5e0;
+}
+
+label {
+    display: block;
+    margin: 10px 0 5px;
+    text-align: left;
+}
+
+input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+#password {
+    font-family: monospace;
+    letter-spacing: 1.2px;
+}
+
+footer {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: #777;
+}
+    </style>
+
+</head>
+
+<body>
+    <div class="container">
+        <h2>Password Generator</h2>
+        <label for="length">Password Length:</label>
+        <input type="number" id="length" min="6" value="12">
+        
+        <label>
+            <input type="checkbox" id="use-uppercase"> Include Uppercase Letters
+        </label>
+        <label>
+            <input type="checkbox" id="use-numbers"> Include Numbers
+        </label>
+        <label>
+            <input type="checkbox" id="use-special"> Include Special Characters
+        </label>
+        
+        <button onclick="generatePassword()">Generate Password</button>
+        
+        <div>
+            <label for="password">Generated Password:</label>
+            <input type="text" id="password" readonly>
+        </div>
+    </div>
+
+    <script>
+        function generatePassword() {
+            const length = parseInt(document.getElementById('length').value);
+            const useUppercase = document.getElementById('use-uppercase').checked;
+            const useNumbers = document.getElementById('use-numbers').checked;
+            const useSpecial = document.getElementById('use-special').checked;
+
+            if (length < 6) {
+                alert("Password length should be at least 6 characters.");
+                return;
+            }
+
+            let characters = "abcdefghijklmnopqrstuvwxyz";
+            if (useUppercase) characters += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            if (useNumbers) characters += "0123456789";
+            if (useSpecial) characters += "!@#$%^&*()_+[]{}|;:',.<>?";
+
+            if (!characters) {
+                alert("You must select at least one type of character.");
+                return;
+            }
+
+            let password = "";
+            for (let i = 0; i < length; i++) {
+                const randomIndex = Math.floor(Math.random() * characters.length);
+                password += characters[randomIndex];
+            }
+
+            document.getElementById('password').value = password;
+        }
+    </script>
+</body>
+</html>
